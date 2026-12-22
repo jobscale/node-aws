@@ -26,6 +26,6 @@ RUN usermod -aG staff node \
 
 USER node
 RUN npm version | xargs
-RUN echo "PATH=\"\$PATH:~/.local/bin\"" >> /home/node/.bashrc
+RUN echo 'export PATH="$PATH:$HOME/.local/bin"' >> /home/node/.bashrc
 RUN echo "which aws_completer && complete -C aws_completer aws" >> /home/node/.bashrc
 COPY --chown=node:staff README.md .
